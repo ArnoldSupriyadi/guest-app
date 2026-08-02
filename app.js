@@ -498,7 +498,7 @@ function renderRekap() {
     '<div class="sec-title">RIWAYAT CHECK-IN (TERBARU DI ATAS)</div>' +
     '<div class="tbl-wrap">' +
       (hadir.length
-        ? '<table><thead><tr><th>JAM</th><th>NAMA</th><th>PERUSAHAAN</th><th>MEJA</th><th>CATATAN</th></tr></thead><tbody>' +
+        ? '<table><thead><tr><th>JAM</th><th>NAMA</th><th>PERUSAHAAN</th><th>USER</th><th>CATATAN</th></tr></thead><tbody>' +
           hadir.map(g =>
             '<tr><td class="t">' + jam(g.checked_in_at) + '</td>' +
             '<td>' + esc(g.nama) + (g.is_walkin ? ' <span class="tag wi">WI</span>' : '') + '</td>' +
@@ -551,7 +551,7 @@ function doExport(kind) {
   if (kind === 'hadir') rows = rows.filter(g => g.hadir);
   if (kind === 'belum') rows = rows.filter(g => !g.hadir);
 
-  const head = ['No', 'Nama', 'Perusahaan', 'Handphone', 'Status', 'Jam Check-in', 'Meja/Petugas', 'Tipe', 'Catatan'];
+  const head = ['No', 'Nama', 'Perusahaan', 'Handphone', 'Status', 'Jam Check-in', 'User', 'Tipe', 'Catatan'];
   const body = rows.map(g => [
     g.no_urut ?? '', g.nama, g.company || '', g.handphone || '',
     g.hadir ? 'HADIR' : 'BELUM HADIR',
