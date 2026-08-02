@@ -30,8 +30,7 @@ Lakukan pada **setiap tablet**:
    - **Android/Chrome:** menu ⋮ → *Tambahkan ke layar Utama* / *Install app*
    - **iPad/Safari:** tombol Bagikan ⬆️ → *Tambahkan ke Layar Utama*
 3. Buka dari ikon di layar utama (tampil layar penuh tanpa address bar).
-4. Isi **Nama Meja / Petugas** — contoh: `Meja 1`, `Meja 2`, `Pintu Utara`.
-   Nama ini terekam di setiap check-in, jadi ketahuan tamu dicatat lewat meja mana.
+4. Isi **Username**: `roemah_umara`
 5. Masukkan **PIN: `2026`**
 
 Setelah sekali dibuka, aplikasi tersimpan di tablet dan tetap bisa dipakai walau internet putus.
@@ -129,7 +128,8 @@ saat sudah tersinkron.
 
 | Item | Nilai |
 |---|---|
-| Total tamu terdaftar | **67** |
+| Total tamu terdaftar | **80** |
+| Username | `roemah_umara` |
 | PIN akses | `2026` |
 | Database | Supabase — project `umaracateringmaster` (Singapura) |
 | Tabel | `tamu_events`, `tamu_guests` |

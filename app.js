@@ -8,7 +8,8 @@
 const CFG = {
   url:      'https://mtpzxtqalqqghwokqkkf.supabase.co',
   anonKey:  'sb_publishable_d9Oml9vNnrzsgYKj-jD3Fg_2a4gQkoI',
-  eventId:  'd3fcaddf-d769-42fb-ab5d-d5c0fa0930e3'
+  eventId:  'd3fcaddf-d769-42fb-ab5d-d5c0fa0930e3',
+  username: 'roemah_umara'
 };
 
 const LS = {
@@ -728,14 +729,18 @@ async function boot() {
   const submit = () => {
     const dev = $('deviceInput').value.trim();
     const pin = $('pinInput').value.trim();
-    if (!dev) { $('gateErr').textContent = 'Isi nama meja / petugas terlebih dahulu.'; return; }
+    if (!dev) { $('gateErr').textContent = 'Isi username terlebih dahulu.'; return; }
+    if (dev.toLowerCase() !== CFG.username.toLowerCase()) {
+      $('gateErr').textContent = 'Username salah.';
+      return;
+    }
     if (pin !== ev.pin) {
       $('gateErr').textContent = 'PIN salah.';
       $('pinInput').value = ''; buzz(120);
       return;
     }
-    S.device = dev;
-    localStorage.setItem(LS.device, dev);
+    S.device = CFG.username;
+    localStorage.setItem(LS.device, CFG.username);
     localStorage.setItem(LS.auth, pin);
     masuk(false);
   };
