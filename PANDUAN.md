@@ -127,7 +127,7 @@ saat sudah tersinkron.
 
 | Item | Nilai |
 |---|---|
-| Total tamu terdaftar | **80** |
+| Total tamu terdaftar | **91** (23 di antaranya VVIP ⭐) |
 | Login | Tidak ada — langsung masuk ke daftar tamu |
 | Database | Supabase — project `umaracateringmaster` (Singapura) |
 | Tabel | `tamu_events`, `tamu_guests` |
