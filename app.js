@@ -343,6 +343,7 @@ function filtered() {
     if (S.filter === 'hadir'   && !g.hadir) return false;
     if (S.filter === 'belum'   &&  g.hadir) return false;
     if (S.filter === 'walkin'  && !g.is_walkin) return false;
+    if (S.filter === 'vvip'    && !g.is_vvip) return false;
     if (S.filter === 'catatan' && !g.catatan) return false;
     if (!q) return true;
     if (norm(g.nama).includes(q)) return true;
@@ -355,26 +356,28 @@ function filtered() {
 }
 
 function counts() {
-  const c = { all: S.guests.length, hadir: 0, belum: 0, walkin: 0, note: 0 };
+  const c = { all: S.guests.length, hadir: 0, belum: 0, walkin: 0, vvip: 0, note: 0 };
   for (const g of S.guests) {
     if (g.hadir) c.hadir++; else c.belum++;
     if (g.is_walkin) c.walkin++;
+    if (g.is_vvip) c.vvip++;
     if (g.catatan) c.note++;
   }
   return c;
 }
 
 function cardEl(g, flashId) {
-  const c = el('div', 'card' + (g.hadir ? ' hadir' : '') + (g.is_walkin ? ' walkin' : '') + (g.id === flashId ? ' flash' : ''));
+  const c = el('div', 'card' + (g.hadir ? ' hadir' : '') + (g.is_walkin ? ' walkin' : '') + (g.is_vvip ? ' vvip' : '') + (g.id === flashId ? ' flash' : ''));
 
   const main = el('div', 'c-main');
 
   const nm = el('div', 'c-name');
-  nm.textContent = g.nama;
+  nm.textContent = (g.is_vvip ? '⭐ ' : '') + g.nama;
   main.appendChild(nm);
 
   const meta = el('div', 'c-meta');
   if (g.no_urut != null) { const t = el('span', 'tag no'); t.textContent = '#' + g.no_urut; meta.appendChild(t); }
+  if (g.is_vvip)         { const t = el('span', 'tag vvip'); t.textContent = 'VVIP'; meta.appendChild(t); }
   if (g.is_walkin)       { const t = el('span', 'tag wi'); t.textContent = 'WALK-IN'; meta.appendChild(t); }
   if (g.company)         { const s = el('span'); s.textContent = g.company; meta.appendChild(s); }
   if (g.handphone)       { const s = el('span'); s.textContent = '📞 ' + g.handphone; meta.appendChild(s); }
@@ -435,6 +438,7 @@ function render(flashId) {
   $('cBelum').textContent = c.belum;
   $('cHadir').textContent = c.hadir;
   $('cWalkin').textContent = c.walkin;
+  $('cVvip').textContent = c.vvip;
   $('cNote').textContent = c.note;
 
   if (S.tab === 'daftar') renderDaftar(flashId);

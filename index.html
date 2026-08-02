@@ -92,7 +92,10 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 16px 11
 .tag{background:var(--line);padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:.3px}
 .tag.dup{background:#7c2d12;color:#fdba74}
 .tag.wi{background:#1e3a8a;color:#93c5fd}
+.tag.vvip{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#1a1400;font-weight:800}
 .tag.no{background:transparent;color:var(--dim2);padding:0;font-variant-numeric:tabular-nums}
+.card.vvip{border-left-color:var(--gold)}
+.card.vvip.hadir{border-left-color:var(--ok-l)}
 .c-note{font-size:12.5px;color:var(--warn);display:flex;gap:5px;align-items:flex-start;line-height:1.35;margin-top:2px}
 .c-time{font-size:12px;color:var(--ok-l);font-weight:700;font-variant-numeric:tabular-nums}
 .c-act{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
@@ -218,6 +221,7 @@ td.t{color:var(--ok-l);font-weight:700;white-space:nowrap;font-variant-numeric:t
         <button class="chip" data-f="belum">Belum Hadir <span class="n" id="cBelum">0</span></button>
         <button class="chip" data-f="hadir">Sudah Hadir <span class="n" id="cHadir">0</span></button>
         <button class="chip" data-f="walkin">Walk-in <span class="n" id="cWalkin">0</span></button>
+        <button class="chip" data-f="vvip">⭐ VVIP <span class="n" id="cVvip">0</span></button>
         <button class="chip" data-f="catatan">Ada Catatan <span class="n" id="cNote">0</span></button>
       </div>
     </div>
