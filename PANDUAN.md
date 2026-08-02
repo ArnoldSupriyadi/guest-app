@@ -29,13 +29,11 @@ Lakukan pada **setiap tablet**:
 2. Pasang sebagai aplikasi:
    - **Android/Chrome:** menu ⋮ → *Tambahkan ke layar Utama* / *Install app*
    - **iPad/Safari:** tombol Bagikan ⬆️ → *Tambahkan ke Layar Utama*
-3. Buka dari ikon di layar utama (tampil layar penuh tanpa address bar).
-4. Isi **Username**: `roemah_umara`
-5. Masukkan **PIN: `2026`**
+3. Buka dari ikon di layar utama (tampil layar penuh tanpa address bar, langsung masuk ke daftar tamu tanpa login).
 
 Setelah sekali dibuka, aplikasi tersimpan di tablet dan tetap bisa dipakai walau internet putus.
 
-**Penting:** buka & login di setiap tablet **sebelum hari-H**, jangan di lokasi acara.
+**Penting:** buka setiap tablet **sebelum hari-H**, jangan di lokasi acara.
 Ini memastikan aplikasi sudah ter-cache dan tidak bergantung WiFi venue saat dipasang.
 
 ---
@@ -99,9 +97,9 @@ saat sudah tersinkron.
 
 ## 6. Yang Perlu Diperhatikan (jujur)
 
-- **PIN `2026` bukan pengaman kuat.** Ini penghalang operasional agar orang tidak
-  sengaja mengubah data. Siapa pun yang punya URL bisa membuka isi daftar tamu
-  (termasuk nomor HP). Jangan sebar URL-nya di luar tim.
+- **Tidak ada layar login sama sekali** — buka URL langsung masuk ke daftar tamu.
+  Siapa pun yang punya URL bisa langsung melihat & mengubah data (termasuk nomor HP)
+  tanpa penghalang apa pun. Jangan sebar URL-nya di luar tim.
 - **Realtime butuh internet.** Sudah ada mode offline penuh sebagai jaring pengaman,
   tapi antar-tablet tidak saling melihat perubahan selama offline — baru selaras
   setelah tersambung kembali.
@@ -129,17 +127,10 @@ saat sudah tersinkron.
 | Item | Nilai |
 |---|---|
 | Total tamu terdaftar | **80** |
-| Username | `roemah_umara` |
-| PIN akses | `2026` |
+| Login | Tidak ada — langsung masuk ke daftar tamu |
 | Database | Supabase — project `umaracateringmaster` (Singapura) |
 | Tabel | `tamu_events`, `tamu_guests` |
 | Event ID | `d3fcaddf-d769-42fb-ab5d-d5c0fa0930e3` |
-
-**Mengubah PIN:** jalankan di Supabase SQL Editor —
-```sql
-update tamu_events set pin = 'PIN_BARU'
-where id = 'd3fcaddf-d769-42fb-ab5d-d5c0fa0930e3';
-```
 
 **Menutup acara** (kunci semua perubahan setelah selesai) —
 ```sql
@@ -150,7 +141,7 @@ where id = 'd3fcaddf-d769-42fb-ab5d-d5c0fa0930e3';
 ### Menambah tamu ke daftar undangan
 ```sql
 insert into tamu_guests (event_id, no_urut, nama, company, handphone)
-values ('d3fcaddf-d769-42fb-ab5d-d5c0fa0930e3', 70, 'Nama Tamu', 'PT Contoh', '+62 8xx');
+values ('d3fcaddf-d769-42fb-ab5d-d5c0fa0930e3', 84, 'Nama Tamu', 'PT Contoh', '+62 8xx');
 ```
 
 ### Memakai ulang untuk acara berikutnya

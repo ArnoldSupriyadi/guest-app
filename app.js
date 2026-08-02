@@ -718,35 +718,9 @@ async function boot() {
   }
 
   S.event = ev;
-  $('gateSub').textContent = ev.nama + ' · ' +
-    new Date(ev.tanggal + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-  $('gateForm').classList.remove('hide');
-  $('deviceInput').value = S.device;
-
-  const sudahAuth = localStorage.getItem(LS.auth) === ev.pin;
-  if (sudahAuth && S.device) return masuk(true);
-
-  const submit = () => {
-    const dev = $('deviceInput').value.trim();
-    const pin = $('pinInput').value.trim();
-    if (!dev) { $('gateErr').textContent = 'Isi username terlebih dahulu.'; return; }
-    if (dev.toLowerCase() !== CFG.username.toLowerCase()) {
-      $('gateErr').textContent = 'Username salah.';
-      return;
-    }
-    if (pin !== ev.pin) {
-      $('gateErr').textContent = 'PIN salah.';
-      $('pinInput').value = ''; buzz(120);
-      return;
-    }
-    S.device = CFG.username;
-    localStorage.setItem(LS.device, CFG.username);
-    localStorage.setItem(LS.auth, pin);
-    masuk(false);
-  };
-  $('gateBtn').onclick = submit;
-  $('pinInput').onkeydown = e => { if (e.key === 'Enter') submit(); };
-  setTimeout(() => $('deviceInput').focus(), 100);
+  S.device = CFG.username;
+  localStorage.setItem(LS.device, CFG.username);
+  masuk(punyaCache);
 }
 
 async function masuk(pakaiCache) {
