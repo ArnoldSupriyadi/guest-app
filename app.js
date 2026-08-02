@@ -383,7 +383,7 @@ function cardEl(g, flashId) {
   const ids = S.dupIndex.get(norm(g.nama));
   if (ids && ids.length > 1) {
     const t = el('span', 'tag dup');
-    t.textContent = 'KEMBAR ' + (ids.indexOf(g.id) + 1) + '/' + ids.length;
+    t.textContent = g.nama + ' ' + (ids.indexOf(g.id) + 1);
     meta.appendChild(t);
   }
   if (meta.childNodes.length) main.appendChild(meta);

@@ -75,7 +75,8 @@ Daftar asli punya beberapa baris dengan nama sama (Ibu Irene Wiranata ×4, Jimmy
 Bapak Arya Rusli ×3, Kusnadi Budiman ×2, Muljadi ×2, Dharmadi ×2).
 
 Sesuai permintaan, tiap baris tetap **terpisah**. Untuk menghindari salah tap,
-kartu diberi label oranye **KEMBAR 1/4**, **KEMBAR 2/4**, dst. Aturan operasional:
+kartu diberi label oranye berisi nama + nomor urutnya, misal **Jimmy Ruslim 1**,
+**Jimmy Ruslim 2**, dst. Aturan operasional:
 *tandai dari urutan paling atas dulu*, satu ketukan per orang yang masuk.
 
 ---
