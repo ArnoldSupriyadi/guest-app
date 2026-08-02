@@ -38,10 +38,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .gate-box{width:100%;max-width:420px;text-align:center}
 .gate-box h1{font-size:26px;letter-spacing:.5px;margin-bottom:6px}
 .gate-box .sub{color:var(--dim);font-size:15px;margin-bottom:28px}
-.logo{width:64px;height:64px;border-radius:20px;background:linear-gradient(145deg,var(--gold),var(--gold-d));margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.gate-logo{width:240px;max-width:75%;height:auto;margin:0 auto 24px;display:block}
 
 /* ---------- HEADER ---------- */
 header{background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+.h-logo{height:30px;width:auto;flex-shrink:0}
 .h-title{flex:1;min-width:0}
 .h-title h1{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h-title p{font-size:12px;color:var(--dim);margin-top:1px}
@@ -170,6 +171,7 @@ td.t{color:var(--ok-l);font-weight:700;white-space:nowrap;font-variant-numeric:t
   .stats .stat:nth-child(3){display:none}
   .grid{grid-template-columns:1fr}
   header{padding:9px 12px;gap:10px}
+  .h-logo{height:22px}
   .h-title h1{font-size:14px}
   main{padding:4px 12px 110px}
   .toolbar{padding:10px 12px 8px}
@@ -181,7 +183,7 @@ td.t{color:var(--ok-l);font-weight:700;white-space:nowrap;font-variant-numeric:t
 <!-- ============ GATE ============ -->
 <div id="gate">
   <div class="gate-box">
-    <div class="logo">🎫</div>
+    <img class="gate-logo" src="icons/logo-white.png" alt="Roemah Umara">
     <h1>Penerimaan Tamu</h1>
     <p class="sub" id="gateSub">Memuat data acara…</p>
   </div>
@@ -190,6 +192,7 @@ td.t{color:var(--ok-l);font-weight:700;white-space:nowrap;font-variant-numeric:t
 <!-- ============ APP ============ -->
 <div id="app" class="hide" style="display:flex;flex-direction:column;height:100%">
   <header>
+    <img class="h-logo" src="icons/logo-white.png" alt="Roemah Umara">
     <div id="conn" title="status koneksi"></div>
     <div class="h-title">
       <h1 id="evName">—</h1>
